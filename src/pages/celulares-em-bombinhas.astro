@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import WhatsAppCTA from '../components/conversion/WhatsAppCTA.astro';
+import ProductCard from '../components/conversion/ProductCard.astro';
+import { products, purchaseMessage } from '../data/products';
+import StorefrontPhoto from '../components/conversion/StorefrontPhoto.astro';
+import LocationMap from '../components/conversion/LocationMap.astro';
+const sections = [
+  { category: 'phone', id: 'aparelhos', title: 'Escolha seu próximo celular', description: 'Compare os aparelhos e consulte preço, disponibilidade e parcelas diretamente com a Reecell.' },
+  { category: 'tablet', id: 'tablets', title: 'Tablets', description: 'Opções para estudar, trabalhar e se divertir. Confirme a versão e a disponibilidade no atendimento.' },
+  { category: 'accessory', id: 'acessorios', title: 'Acessórios para acompanhar', description: 'Carregadores, cabos e áudio. Consulte a compatibilidade com seu aparelho antes de combinar a compra.' },
+];
+---
+<BaseLayout title="Celulares novos e seminovos em Bombinhas | Reecell" description="Celulares de várias marcas na Reecell, loja física em Bombas, Bombinhas. Consulte preço e parcelamento pelo WhatsApp e combine a retirada na loja." canonical="/celulares-em-bombinhas/">
+  <section class="catalog-hero">
+    <Container><div class="intro-grid">
+      <div>
+        <p class="eyebrow">REECELL · LOJA FÍSICA EM BOMBAS</p>
+        <h1>Celulares novos e seminovos em Bombinhas</h1>
+        <p class="lead">Seu próximo aparelho começa com uma conversa. Escolha entre várias marcas, consulte as condições pelo WhatsApp e combine a retirada na nossa loja em Bombas.</p>
+        <div class="hero-actions">
+          <Button href="#catalogo">Ver aparelhos <span aria-hidden="true">&nbsp;↓</span></Button>
+          <WhatsAppCTA label="Falar no WhatsApp" message={purchaseMessage} location="catalog-hero" variant="secondary" />
+        </div>
+        <p class="hero-note">Preço e disponibilidade confirmados no atendimento.</p>
+      </div>
+      <StorefrontPhoto eager />
+    </div></Container>
+  </section>
+  <div class="catalog-nav" id="catalogo"><Container>
+    <div class="catalog-filters" role="group" aria-label="Filtrar produtos por categoria">
+      {[{ category: 'all', label: 'Todos' }, { category: 'phone', label: 'Celulares' }, { category: 'tablet', label: 'Tablets' }, { category: 'accessory', label: 'Acessórios' }].map(filter => <button type="button" data-catalog-filter={filter.category} aria-pressed={filter.category === 'all' ? 'true' : 'false'} aria-controls="catalog-results">{filter.label}</button>)}
+    </div>
+    <p class="filter-status" role="status" aria-live="polite" aria-atomic="true">{products.length} produtos</p>
+  </Container></div>
+  <div id="catalog-results">
+  {sections.map(section => <section class="catalog-section" id={section.id} data-catalog-category={section.category} aria-labelledby={`${section.id}-title`}><Container>
+    <div class="section-heading"><p class="eyebrow">{section.category === 'phone' ? 'NOVOS E SEMINOVOS' : 'TAMBÉM NA REECELL'}</p><h2 id={`${section.id}-title`}>{section.title}</h2><p>{section.description}</p></div>
+    <p class="catalog-image-note">Imagens ilustrativas. Consulte as cores disponíveis.</p>
+    <div class="product-grid">{products.filter(product => product.category === section.category).map(product => <ProductCard product={product} />)}</div>
+  </Container></section>)}
+  </div>
+  <section class="pickup section" id="retirada"><Container><div class="pickup-grid">
+    <div><p class="eyebrow">ATENDIMENTO EM BOMBAS</p><h2>Combine a compra.<br />Retire na Reecell.</h2><p>Envie o aparelho de seu interesse pelo WhatsApp. O atendimento informa o valor final, as parcelas e a disponibilidade, e combina com você quando retirar na loja.</p><p>Parcele em até 10x no cartão, com acréscimo da maquininha. Consulte o valor total e as parcelas pelo WhatsApp.</p><p>Para seminovos, peça fotos da unidade e confirme seu estado de conservação antes de fechar a compra.</p><WhatsAppCTA label="Consultar preço e parcelamento" message={purchaseMessage} location="catalog-pickup" /></div>
+    <div class="store-map"><LocationMap /></div>
+  </div></Container></section>
+</BaseLayout>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-catalog-filter]');
+  const categories = document.querySelectorAll<HTMLElement>('[data-catalog-category]');
+  const status = document.querySelector<HTMLElement>('.filter-status');
+  function filterProducts(category: string) {
+    let count = 0;
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.catalogFilter === category)));
+    categories.forEach(section => {
+      section.hidden = category !== 'all' && section.dataset.catalogCategory !== category;
+      if (!section.hidden) count += section.querySelectorAll('[data-product-code]').length;
+    });
+    if (status) status.textContent = `${count} produtos`;
+  }
+  filters.forEach(button => button.addEventListener('click', () => filterProducts(button.dataset.catalogFilter ?? 'all')));
+  // Keep existing category links in the site header usable after filtering.
+  function revealAnchor() {
+    const target = Array.from(categories).find(section => `#${section.id}` === location.hash);
+    if (target) {
+      filterProducts(target.dataset.catalogCategory ?? 'all');
+      target.scrollIntoView();
+    } else if (location.hash === '#catalogo') filterProducts('all');
+  }
+  window.addEventListener('hashchange', revealAnchor);
+  revealAnchor();
+</script>
+<style>
+  .catalog-hero { padding-block: clamp(3rem, 6vw, 5.5rem); background: var(--color-background); }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 4vw, 3rem); align-items: start; }
+  h1 { font-size: clamp(2.3rem, 4.3vw, 4rem); max-width: 16ch; }
+  .hero-note { font-size: .8rem; margin: 1rem 0 0; color: var(--color-text-muted); }
+  .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .hero-actions :global(.button) { flex: 1 1 auto; }
+  @media (max-width: 47.99rem) {
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .hero-actions :global(.button) { min-width: 0; min-height: 48px; padding: .75rem .35rem; font-size: .8125rem; }
+  }
+  .catalog-nav { border-block: 1px solid var(--color-border); }
+  .catalog-nav :global(.container) { padding-block: 1rem; }
+  .catalog-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .catalog-filters button { min-height: 44px; padding: .65rem 1.1rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: white; color: var(--color-text); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; }
+  .catalog-filters button[aria-pressed="true"] { color: white; background: var(--color-primary); border-color: var(--color-primary); }
+  .catalog-filters button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+  .filter-status { font-size: .75rem; color: var(--color-text-muted); margin: .75rem 0 0; }
+  .catalog-section[hidden] { display: none; }
+  .catalog-section { padding-block: 4rem; scroll-margin-top: 1rem; }
+  .catalog-section + .catalog-section { border-top: 1px solid var(--color-border); }
+  .section-heading { max-width: 47rem; margin-bottom: 2rem; }
+  .section-heading p:last-child { color: var(--color-text-muted); }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .catalog-image-note { font-size: .75rem; color: var(--color-text-muted); margin-bottom: 1rem; }
+  .pickup { background: var(--color-primary-soft); }
+  .pickup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .store-map { min-width: 0; overflow: hidden; border-radius: var(--radius-sm); }
+  @media (max-width: 63.99rem) { .intro-grid { grid-template-columns: 1fr; } h1 { max-width: 22ch; } .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pickup-grid { gap: 2rem; } }
+  @media (max-width: 47.99rem) { .product-grid { gap: .75rem; } .pickup-grid { grid-template-columns: 1fr; } .catalog-section { padding-block: 3rem; } .section-heading { margin-bottom: 1rem; } .catalog-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; } .catalog-filters button { font-size: .75rem; padding-inline: .25rem; } }
+  @media (max-width: 359px) { .product-grid { grid-template-columns: 1fr; } }
+</style>

@@ -30,7 +30,12 @@ for (const file of htmlFiles) {
     }
     assert(script[1].includes('type="module"') && (!src || (src.startsWith('/_astro/') && src.endsWith('.js'))), 'Somente módulo local de eventos esperado');
     const js = src ? await readFile(new URL(src.slice(1), root), 'utf8') : script[2];
-    assert(js.includes('reecell:analytics-consent'), 'Módulo inesperado');
+    const isContactEvents = js.includes('reecell:analytics-consent');
+    const isFloatingPosition = js.includes('[data-catalog-floating]') && js.includes('--floating-lift') && js.includes('ResizeObserver');
+    const isCatalogFilter = file.pathname.endsWith('/celulares-em-bombinhas/index.html') && js.includes('[data-catalog-filter]') && js.includes('[data-catalog-category]') && js.includes('aria-pressed');
+    assert(isContactEvents || isFloatingPosition || isCatalogFilter, 'Módulo inesperado');
+    if (isCatalogFilter) assert(!/dataLayer|whatsapp_click/.test(js), 'Filtro não deve duplicar tracking');
+    if (isFloatingPosition) assert(!/dataLayer|whatsapp_click/.test(js), 'Posicionamento não deve duplicar tracking');
     assert(Buffer.byteLength(js) < 6000, 'Revisar aumento do bundle de eventos');
     assert(!/fetch\(|sendBeacon|localStorage|document\.cookie/.test(js), 'Coleta externa/storage não autorizada');
   }

@@ -13,7 +13,7 @@ const { structuredData = [], includeStructuredData = true, ...seo } = Astro.prop
 const url = new URL(seo.canonical ?? Astro.url.pathname, absoluteURL('/'));
 url.search = ''; url.hash = '';
 const service = servicePages.find(page => url.pathname === `/${page.slug}/`);
-const pageCategory = service ? 'service' : seo.type === 'article' ? 'article' : url.pathname === '/' ? 'home' : url.pathname === '/contato-reecell-bombinhas/' ? 'contact' : url.pathname === '/blog/' ? 'blog' : 'archive';
+const pageCategory = service ? 'service' : seo.type === 'article' ? 'article' : url.pathname === '/' ? 'home' : url.pathname === '/celulares-em-bombinhas/' ? 'catalog' : url.pathname === '/contato-reecell-bombinhas/' ? 'contact' : url.pathname === '/blog/' ? 'blog' : 'archive';
 const breadcrumb = structuredData.find(node => node['@type'] === 'BreadcrumbList');
 const nodes: SchemaNode[] = [...baseGraph(), { '@type': 'WebPage', '@id': `${url.href}#webpage`, url: url.href, name: seo.title, description: seo.description, inLanguage: 'pt-BR', isPartOf: { '@id': entityIds.website }, about: { '@id': entityIds.localbusiness }, ...(breadcrumb && { breadcrumb: { '@id': breadcrumb['@id'] } }) }, ...structuredData];
 ---
