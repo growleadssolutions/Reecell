@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-26T18:34:20.037Z",
+  "checkedAt": "2026-12-11T01:57:57.303Z",
   "layer": "static-build-and-routing-contract",
   "notDeploymentProof": true,
   "results": [
@@ -530,12 +530,18 @@
       "finalPath": "/2026/10/06/vale-a-pena-consertar-celular-antigo/",
       "treatment": "preservada",
       "result": "HTML final, canonical, indexação e conteúdo do arquivo OK"
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/",
+      "finalPath": "/celulares-em-bombinhas/",
+      "treatment": "preservada",
+      "result": "HTML final, canonical, indexação e conteúdo do arquivo OK"
     }
   ],
-  "images": 133,
-  "internalLinks": 3361,
+  "images": 168,
+  "internalLinks": 3388,
   "contentHashes": 28,
-  "pages": 75,
-  "sitemapUrls": 74,
+  "pages": 76,
+  "sitemapUrls": 75,
   "hostgatorImageDependencies": 0
 }

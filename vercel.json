@@ -4614,6 +4614,44 @@
       "status": 301
     },
     {
+      "src": "^(?:/celulares-em-bombinhas/|/celulares-em-bombinhas|/celulares-em-bombinhas/index\\.html)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reecell.com.br"
+        }
+      ],
+      "headers": {
+        "Location": "https://reecell.com.br/celulares-em-bombinhas/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/celulares-em-bombinhas/|/celulares-em-bombinhas|/celulares-em-bombinhas/index\\.html)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "reecell.com.br"
+        },
+        {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
+      ],
+      "headers": {
+        "Location": "https://reecell.com.br/celulares-em-bombinhas/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/celulares-em-bombinhas|/celulares-em-bombinhas/index\\.html)$",
+      "headers": {
+        "Location": "/celulares-em-bombinhas/"
+      },
+      "status": 301
+    },
+    {
       "src": "^/(.*)$",
       "has": [
         {
@@ -4939,6 +4977,10 @@
     {
       "src": "^/2026/10/06/vale-a-pena-consertar-celular-antigo/$",
       "dest": "/2026/10/06/vale-a-pena-consertar-celular-antigo/index.html"
+    },
+    {
+      "src": "^/celulares-em-bombinhas/$",
+      "dest": "/celulares-em-bombinhas/index.html"
     },
     {
       "src": "^/404(?:.html|/)?$",

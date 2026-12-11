@@ -20,7 +20,9 @@ for (const file of (await readdir(blogDirectory)).filter(file => file.endsWith('
 if (new Set(articlePaths).size !== articlePaths.length) throw new Error('URLs de artigos duplicadas');
 const legacyPaths = new Set(migration.entries.map(entry => entry.oldPath));
 export const editorialEntries = articlePaths.filter(path => !legacyPaths.has(path)).map(path => ({ oldPath: path, finalPath: path, treatment: 'preservada', kind: 'article' }));
-export const contentEntries = [...migration.entries, ...editorialEntries];
+// New commercial pages belong to the routing contract, not the historical inventory.
+const pageEntries = ['/celulares-em-bombinhas/'].map(path => ({ oldPath: path, finalPath: path, treatment: 'preservada', kind: 'page' }));
+export const contentEntries = [...migration.entries, ...editorialEntries, ...pageEntries];
 const escaped = path => path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const exact = path => `^${escaped(path)}$`;
 const variants = path => path === '/' ? ['/', '/index.html'] : path.endsWith('/') ? [path, path.slice(0,-1), `${path}index.html`] : [path];
