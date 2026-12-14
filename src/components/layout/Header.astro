@@ -5,7 +5,10 @@ import { business } from '../../data/business';
 import { navigation } from '../../data/navigation';
 const currentPath = Astro.url.pathname;
 const isCatalog = currentPath.replace(/\/$/, '') === '/celulares-em-bombinhas';
-const headerNavigation = isCatalog ? [{ href: '#catalogo', label: 'Todos' }, { href: '#aparelhos', label: 'Celulares' }, { href: '#tablets', label: 'Tablets' }, { href: '#acessorios', label: 'Acessórios' }] : navigation;
+const shopLink = { href: '/celulares-em-bombinhas/', label: 'Loja' };
+const headerNavigation = isCatalog
+  ? [shopLink, { href: '#catalogo', label: 'Todos' }, { href: '#aparelhos', label: 'Celulares' }, { href: '#tablets', label: 'Tablets' }, { href: '#acessorios', label: 'Acessórios' }]
+  : navigation.flatMap(link => link.href === '/blog/' ? [shopLink, link] : [link]);
 const isCurrent = (href: string) => currentPath === href || (href === '/blog/' && /^\/\d{4}\//.test(currentPath));
 ---
 <header class="site-header"><Container class="header-inner">
