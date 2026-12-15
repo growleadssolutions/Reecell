@@ -4652,6 +4652,82 @@
       "status": 301
     },
     {
+      "src": "^(?:/celulares-em-bombinhas/novos/|/celulares-em-bombinhas/novos|/celulares-em-bombinhas/novos/index\\.html)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reecell.com.br"
+        }
+      ],
+      "headers": {
+        "Location": "https://reecell.com.br/celulares-em-bombinhas/novos/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/celulares-em-bombinhas/novos/|/celulares-em-bombinhas/novos|/celulares-em-bombinhas/novos/index\\.html)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "reecell.com.br"
+        },
+        {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
+      ],
+      "headers": {
+        "Location": "https://reecell.com.br/celulares-em-bombinhas/novos/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/celulares-em-bombinhas/novos|/celulares-em-bombinhas/novos/index\\.html)$",
+      "headers": {
+        "Location": "/celulares-em-bombinhas/novos/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/celulares-em-bombinhas/seminovos/|/celulares-em-bombinhas/seminovos|/celulares-em-bombinhas/seminovos/index\\.html)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reecell.com.br"
+        }
+      ],
+      "headers": {
+        "Location": "https://reecell.com.br/celulares-em-bombinhas/seminovos/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/celulares-em-bombinhas/seminovos/|/celulares-em-bombinhas/seminovos|/celulares-em-bombinhas/seminovos/index\\.html)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "reecell.com.br"
+        },
+        {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
+      ],
+      "headers": {
+        "Location": "https://reecell.com.br/celulares-em-bombinhas/seminovos/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/celulares-em-bombinhas/seminovos|/celulares-em-bombinhas/seminovos/index\\.html)$",
+      "headers": {
+        "Location": "/celulares-em-bombinhas/seminovos/"
+      },
+      "status": 301
+    },
+    {
       "src": "^/(.*)$",
       "has": [
         {
@@ -4981,6 +5057,14 @@
     {
       "src": "^/celulares-em-bombinhas/$",
       "dest": "/celulares-em-bombinhas/index.html"
+    },
+    {
+      "src": "^/celulares-em-bombinhas/novos/$",
+      "dest": "/celulares-em-bombinhas/novos/index.html"
+    },
+    {
+      "src": "^/celulares-em-bombinhas/seminovos/$",
+      "dest": "/celulares-em-bombinhas/seminovos/index.html"
     },
     {
       "src": "^/404(?:.html|/)?$",

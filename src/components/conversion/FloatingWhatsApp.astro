@@ -2,7 +2,7 @@
 import { business } from '../../data/business';
 const number = business.whatsapp.replace(/\D/g, '');
 if (!/^\d{10,15}$/.test(number)) throw new Error('Configure um WhatsApp válido em business.ts.');
-const isCatalog = Astro.url.pathname.replace(/\/$/, '') === '/celulares-em-bombinhas';
+const isCatalog = Astro.url.pathname === '/celulares-em-bombinhas' || Astro.url.pathname.startsWith('/celulares-em-bombinhas/');
 const href = `https://wa.me/${number}?text=${encodeURIComponent(isCatalog ? 'Olá! Quero uma cotação.' : 'Olá! Gostaria de pedir um orçamento para meu celular.')}`;
 ---
 <div class="floating-contact" data-catalog-floating={isCatalog || undefined}>

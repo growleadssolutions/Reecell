@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T01:57:57.303Z",
+  "checkedAt": "2026-12-15T15:49:26.400Z",
   "layer": "static-build-and-routing-contract",
   "notDeploymentProof": true,
   "results": [
@@ -536,12 +536,24 @@
       "finalPath": "/celulares-em-bombinhas/",
       "treatment": "preservada",
       "result": "HTML final, canonical, indexação e conteúdo do arquivo OK"
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/novos/",
+      "finalPath": "/celulares-em-bombinhas/novos/",
+      "treatment": "preservada",
+      "result": "HTML final, canonical, indexação e conteúdo do arquivo OK"
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/seminovos/",
+      "finalPath": "/celulares-em-bombinhas/seminovos/",
+      "treatment": "preservada",
+      "result": "HTML final, canonical, indexação e conteúdo do arquivo OK"
     }
   ],
-  "images": 168,
-  "internalLinks": 3388,
+  "images": 188,
+  "internalLinks": 3683,
   "contentHashes": 28,
-  "pages": 76,
-  "sitemapUrls": 75,
+  "pages": 78,
+  "sitemapUrls": 77,
   "hostgatorImageDependencies": 0
 }

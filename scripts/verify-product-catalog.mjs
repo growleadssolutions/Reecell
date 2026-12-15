@@ -28,3 +28,22 @@ for (const product of products) {
 }
 assert.equal((html.match(/class="photo-placeholder"/g) || []).length, products.filter(p => !p.image).length);
 console.log('Catalog OK: 33 source codes, messages, ambiguous variants, placeholders and public field allowlist.');
+
+for (const [route, condition, title] of [
+  ['novos', 'Novo', 'Celulares Novos em Bombinhas'],
+  ['seminovos', 'Seminovo (usado)', 'Celulares Seminovos em Bombinhas'],
+]) {
+  const page = readFileSync(new URL(`../dist/celulares-em-bombinhas/${route}/index.html`, import.meta.url), 'utf8');
+  const expected = products.filter(p => p.category === 'phone' && p.condition === condition);
+  assert.deepEqual([...page.matchAll(/data-product-code="([^"]+)"/g)].map(match => match[1]), expected.map(p => p.code), `${route}: exact initial HTML inventory`);
+  assert(page.includes(title));
+  assert(page.includes(`href="https://reecell.com.br/celulares-em-bombinhas/${route}/"`));
+  assert(page.includes('Voltar ao catálogo completo'));
+  assert(page.includes('gtm.js?id=GTM-5WFKFJ6P'));
+  assert(page.includes('data-page-category="catalog"'));
+  for (const product of expected) assert(page.includes(encodeURIComponent(productMessage(product))), `${route}: unchanged quotation for ${product.code}`);
+  if (route === 'seminovos') assert(page.includes('passam por avaliação antes da venda'));
+}
+for (const id of ['tablets', 'acessorios', 'garantia', 'localizacao']) assert(html.includes(`id="${id}"`));
+assert(html.includes('90 dias de garantia em todos os produtos. Confira as condições na loja. A garantia não cobre danos causados por mau uso.'));
+console.log('Sitelinks OK: prefiltered static routes, canonical, GTM, quotations and four anchor destinations.');

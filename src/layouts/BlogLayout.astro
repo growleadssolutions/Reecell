@@ -21,7 +21,7 @@ const archives = legacyArchives.filter(archive => archive.kind === 'tag' && arch
 const hasVerifiedAuthor = legacyArchives.some(archive => archive.kind === 'author' && archive.memberPaths?.includes(postPath(data)));
 const formatDate = (date: string) => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 const graph: SchemaNode[] = [breadcrumbNode(breadcrumbs, url), {
-  '@type': 'Article', '@id': `${url}#article`, headline: data.title, description: data.description,
+  '@type': 'BlogPosting', '@id': `${url}#article`, headline: data.title, description: data.description,
   datePublished: data.publishedDate, ...(data.updatedDate && { dateModified: data.updatedDate }),
   mainEntityOfPage: { '@id': `${url}#webpage` }, publisher: { '@id': entityIds.organization },
   ...(hasVerifiedAuthor && { author: { '@type': 'Person', name: 'Gabriel Souza', url: absoluteURL('/author/gabriel-souza/') } }),
@@ -31,7 +31,7 @@ const graph: SchemaNode[] = [breadcrumbNode(breadcrumbs, url), {
 ---
 <BaseLayout title={data.seoTitle ?? seoTitles[data.slug] ?? `${data.title} | ReeCell`} description={data.description} canonical={url} type="article" image={socialImage?.src} imageAlt={data.imageAlt} publishedTime={data.publishedDate} modifiedTime={data.updatedDate} structuredData={graph}>
   <Container><div class="section article"><Breadcrumbs items={breadcrumbs} />
-    <article><header><h1>{data.title}</h1><p class="lead">{data.description}</p><p class="article-dates">Publicado em <time datetime={data.publishedDate}>{formatDate(data.publishedDate)}</time>{data.updatedDate && <> · Atualizado em <time datetime={data.updatedDate}>{formatDate(data.updatedDate)}</time></>}</p></header>
+    <article><header><h1>{data.title}</h1><p class="lead">{data.answerFirst ?? data.description}</p><p class="article-dates">Publicado em <time datetime={data.publishedDate}>{formatDate(data.publishedDate)}</time>{data.updatedDate && <> · Atualizado em <time datetime={data.updatedDate}>{formatDate(data.updatedDate)}</time></>}</p></header>
     {hasVerifiedAuthor && <p class="article-dates">Por <a href="/author/gabriel-souza/" rel="author">Gabriel Souza</a></p>}
     {!hasVerifiedAuthor && data.editorialAuthor && <p class="article-dates">Conteúdo comercial da <a href="/" rel="author">{data.editorialAuthor}</a></p>}
     {data.image && <Image class="article-cover" src={data.image} alt={data.imageAlt!} widths={[400, 720, 1080].filter(width => width <= data.image!.width)} sizes="(max-width: 48rem) 90vw, 720px" format="webp" loading="eager" />}

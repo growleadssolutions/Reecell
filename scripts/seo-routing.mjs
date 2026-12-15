@@ -21,7 +21,7 @@ if (new Set(articlePaths).size !== articlePaths.length) throw new Error('URLs de
 const legacyPaths = new Set(migration.entries.map(entry => entry.oldPath));
 export const editorialEntries = articlePaths.filter(path => !legacyPaths.has(path)).map(path => ({ oldPath: path, finalPath: path, treatment: 'preservada', kind: 'article' }));
 // New commercial pages belong to the routing contract, not the historical inventory.
-const pageEntries = ['/celulares-em-bombinhas/'].map(path => ({ oldPath: path, finalPath: path, treatment: 'preservada', kind: 'page' }));
+const pageEntries = ['/celulares-em-bombinhas/', '/celulares-em-bombinhas/novos/', '/celulares-em-bombinhas/seminovos/'].map(path => ({ oldPath: path, finalPath: path, treatment: 'preservada', kind: 'page' }));
 export const contentEntries = [...migration.entries, ...editorialEntries, ...pageEntries];
 const escaped = path => path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const exact = path => `^${escaped(path)}$`;

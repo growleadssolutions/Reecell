@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-26T18:34:39.918Z",
+  "checkedAt": "2026-12-15T15:46:08.242Z",
   "layer": "local-contract-http-NOT-Vercel",
-  "base": "http://127.0.0.1:49720",
+  "base": "http://127.0.0.1:55937",
   "deploymentValidated": false,
   "results": [
     {
@@ -1910,6 +1910,69 @@
       "expected": 301,
       "status": 301,
       "location": "/2026/10/06/vale-a-pena-consertar-celular-antigo/",
+      "ok": true,
+      "finalStatus": 200,
+      "canonicalOK": true,
+      "noindex": false
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/",
+      "finalPath": "/celulares-em-bombinhas/",
+      "expected": 200,
+      "status": 200,
+      "location": null,
+      "ok": true,
+      "canonicalOK": true,
+      "noindex": false
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas",
+      "finalPath": "/celulares-em-bombinhas/",
+      "expected": 301,
+      "status": 301,
+      "location": "/celulares-em-bombinhas/",
+      "ok": true,
+      "finalStatus": 200,
+      "canonicalOK": true,
+      "noindex": false
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/novos/",
+      "finalPath": "/celulares-em-bombinhas/novos/",
+      "expected": 200,
+      "status": 200,
+      "location": null,
+      "ok": true,
+      "canonicalOK": true,
+      "noindex": false
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/novos",
+      "finalPath": "/celulares-em-bombinhas/novos/",
+      "expected": 301,
+      "status": 301,
+      "location": "/celulares-em-bombinhas/novos/",
+      "ok": true,
+      "finalStatus": 200,
+      "canonicalOK": true,
+      "noindex": false
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/seminovos/",
+      "finalPath": "/celulares-em-bombinhas/seminovos/",
+      "expected": 200,
+      "status": 200,
+      "location": null,
+      "ok": true,
+      "canonicalOK": true,
+      "noindex": false
+    },
+    {
+      "oldPath": "/celulares-em-bombinhas/seminovos",
+      "finalPath": "/celulares-em-bombinhas/seminovos/",
+      "expected": 301,
+      "status": 301,
+      "location": "/celulares-em-bombinhas/seminovos/",
       "ok": true,
       "finalStatus": 200,
       "canonicalOK": true,

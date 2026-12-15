@@ -3,7 +3,7 @@ import Button from '../ui/Button.astro';
 import { business } from '../../data/business';
 import { purchaseMessage } from '../../data/products';
 interface Props { label?: string; message?: string; location?: string; context?: string; variant?: 'primary' | 'secondary' | 'text'; class?: string }
-const isCatalog = Astro.url.pathname.replace(/\/$/, '') === '/celulares-em-bombinhas';
+const isCatalog = Astro.url.pathname === '/celulares-em-bombinhas' || Astro.url.pathname.startsWith('/celulares-em-bombinhas/');
 const { label = isCatalog ? 'Consultar preço e parcelamento' : 'Pedir orçamento', message = isCatalog ? purchaseMessage : 'Olá! Gostaria de pedir um orçamento para meu celular.', location, context, variant = 'primary', class: className } = Astro.props;
 const number = business.whatsapp.replace(/\D/g, '');
 if (!/^\d{10,15}$/.test(number)) throw new Error('Configure um WhatsApp válido em business.ts.');

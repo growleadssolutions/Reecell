@@ -1,0 +1,64 @@
+﻿{
+    "checkedAt":  "2026-12-15T15:47:04.6750348Z",
+    "scope":  "Public production before local changes; simulated user agents, not verified crawler IPs",
+    "robots":  "User-agent: *\nAllow: /\n\nSitemap: https://reecell.com.br/sitemap.xml\n",
+    "sitemapCount":  75,
+    "results":  [
+                    {
+                        "agent":  "Googlebot",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    },
+                    {
+                        "agent":  "Bingbot",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    },
+                    {
+                        "agent":  "OAI-SearchBot",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    },
+                    {
+                        "agent":  "ChatGPT-User",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    },
+                    {
+                        "agent":  "PerplexityBot",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    },
+                    {
+                        "agent":  "Perplexity-User",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    },
+                    {
+                        "agent":  "Claude-SearchBot",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    },
+                    {
+                        "agent":  "Claude-User",
+                        "status":  200,
+                        "xRobotsTag":  null,
+                        "canonical":  "https://reecell.com.br/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+                        "metaRobots":  "index, follow"
+                    }
+                ]
+}

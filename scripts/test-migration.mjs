@@ -21,7 +21,7 @@ try {
   runBuild();
   const html = await readFile(new URL('dist/2026/06/08/__teste-migracao/index.html', root), 'utf8');
   assert.match(html, /rel="canonical" href="https:\/\/reecell\.com\.br\/2026\/06\/08\/__teste-migracao\/"/);
-  assert.match(html, /"@type":"Article"/);
+  assert.match(html, /"@type":"BlogPosting"/);
   assert.match(html, /"@type":"BreadcrumbList"/);
   assert.match(html, /datetime="2026-06-09"/);
   assert(!html.includes('PALAVRA_INTERNA_NAO_PUBLICAR') && !html.includes('INTENCAO_INTERNA_NAO_PUBLICAR'));
@@ -29,7 +29,7 @@ try {
   assert(sitemap.includes('/2026/06/08/__teste-migracao/'));
   assert(!sitemap.includes('__teste-rascunho'));
   await assert.rejects(access(new URL('dist/2026/06/08/__teste-rascunho/index.html', root)));
-  console.log('Migração OK: URL imutável, canonical, Article, breadcrumbs, datas e exclusão de rascunho/campos editoriais.');
+  console.log('Migração OK: URL imutável, canonical, BlogPosting, breadcrumbs, datas e exclusão de rascunho/campos editoriais.');
 } finally {
   for (const file of created) await unlink(file);
   if (created.length) {

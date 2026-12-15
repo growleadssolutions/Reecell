@@ -35,7 +35,7 @@ for (const [topic, message] of expected) {
   assert(sitemap.includes(`<loc>${url}</loc>`));
   assert(blog.includes(`href="${path}"`));
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-  const article = graph.find(node => node['@type'] === 'Article');
+  const article = graph.find(node => ['Article', 'BlogPosting'].includes(node['@type']));
   assert.equal(article.author['@id'], 'https://reecell.com.br/#organization');
   assert.equal(article.author.name, 'ReeCell');
   assert.equal(article.datePublished, field('publishedDate'));

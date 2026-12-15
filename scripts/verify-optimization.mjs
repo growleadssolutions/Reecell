@@ -4,9 +4,11 @@ import { contentEntries, legacyPostIds, matchRoute, origin } from './seo-routing
 
 const paths = [...new Set(contentEntries.filter(e => e.treatment === 'preservada').map(e => e.finalPath))];
 const priorityPages = JSON.parse(await readFile('docs/seo/public-priority-validation.json', 'utf8')).priorityPages;
+const editorialRevisions = JSON.parse(await readFile('docs/seo-geo-aeo-revisions.json', 'utf8'));
 for (const page of priorityPages) {
   const html = await readFile(`dist${page.path}index.html`, 'utf8');
-  assert(html.includes(`<title>${page.title}</title>`), `Title prioritário alterado: ${page.path}`);
+  const revision = editorialRevisions[`src/content/blog/${page.path.split('/').filter(Boolean).at(-1)}.md`];
+  assert(html.includes(`<title>${revision?.title ?? page.title}</title>`), `Title prioritário alterado: ${page.path}`);
   assert(html.includes(`rel="canonical" href="${page.canonical}"`), `Canonical prioritário alterado: ${page.path}`);
   assert(paths.includes(page.path), `URL prioritária removida: ${page.path}`);
 }
@@ -36,7 +38,7 @@ for (const path of paths) {
     const local = graph.find(node => node['@type'] === 'LocalBusiness');
     assert.equal(local.address.addressLocality, 'Bombinhas');
     assert.equal(local.areaServed.name, 'Bombinhas');
-    const article = graph.find(node => node['@type'] === 'Article');
+    const article = graph.find(node => ['Article', 'BlogPosting'].includes(node['@type']));
     if (article?.author) {
       if (article.author['@type'] === 'Organization') {
         assert.equal(article.author['@id'], `${origin}/#organization`);
@@ -73,6 +75,6 @@ for (const [id, destination] of Object.entries(legacyPostIds)) {
 for (const query of ['', 'utm_source=test', 'p=999999', 'p=4310', 'p=invalid']) {
   assert(!matchRoute('/', { searchParams: new URLSearchParams(query) }).location, `Redirect indevido: ${query}`);
 }
-const report = { checkedAt: new Date().toISOString(), layer: 'local-build', deploymentValidated: false, pages: pages.size, priorityURLsAndTitlesPreserved: priorityPages.length, uniqueTitles: titles.size, authors, editorialOrganizations, localArticleLinks, internalFragmentChecks, unreachable, maxClicksFromHome: Math.max(...distance.values()), legacyIds: Object.keys(legacyPostIds).length, failures: [] };
+const report = { checkedAt: new Date().toISOString(), layer: 'local-build', deploymentValidated: false, pages: pages.size, priorityURLsPreserved: priorityPages.length, authorizedEditorialRevisions: Object.keys(editorialRevisions).length, uniqueTitles: titles.size, authors, editorialOrganizations, localArticleLinks, internalFragmentChecks, unreachable, maxClicksFromHome: Math.max(...distance.values()), legacyIds: Object.keys(legacyPostIds).length, failures: [] };
 await writeFile('docs/otimizacao-2026-11-25/validation.json', JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));

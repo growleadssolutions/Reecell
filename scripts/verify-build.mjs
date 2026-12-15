@@ -32,7 +32,7 @@ for (const file of htmlFiles) {
     const js = src ? await readFile(new URL(src.slice(1), root), 'utf8') : script[2];
     const isContactEvents = js.includes('reecell:analytics-consent');
     const isFloatingPosition = js.includes('[data-catalog-floating]') && js.includes('--floating-lift') && js.includes('ResizeObserver');
-    const isCatalogFilter = file.pathname.endsWith('/celulares-em-bombinhas/index.html') && js.includes('[data-catalog-filter]') && js.includes('[data-catalog-category]') && js.includes('aria-pressed');
+    const isCatalogFilter = /\/celulares-em-bombinhas\/(?:novos\/|seminovos\/)?index\.html$/.test(file.pathname) && js.includes('[data-catalog-filter]') && js.includes('[data-catalog-category]') && js.includes('aria-pressed');
     assert(isContactEvents || isFloatingPosition || isCatalogFilter, 'Módulo inesperado');
     if (isCatalogFilter) assert(!/dataLayer|whatsapp_click/.test(js), 'Filtro não deve duplicar tracking');
     if (isFloatingPosition) assert(!/dataLayer|whatsapp_click/.test(js), 'Posicionamento não deve duplicar tracking');

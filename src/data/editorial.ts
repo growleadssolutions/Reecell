@@ -30,6 +30,6 @@ const contextualLinks: Record<string, CommercialLink[]> = {
   'melhores-lojas-de-celulares-em-bombinhas': [{ href: '/', label: 'Conhecer a ReeCell, assistência técnica em Bombas' }, { href: '/2026/11/26/onde-comprar-celular-em-bombinhas/', label: 'Consultar a compra de um celular na ReeCell em Bombas' }],
 };
 export function commercialLinksForArticle(slug: string, category?: string): CommercialLink[] {
-  if (category === 'Compras em Bombinhas') return [{ href: '/', label: 'Conhecer a loja e o atendimento da ReeCell' }];
+  if (category === 'Compras em Bombinhas') return [{ href: '/celulares-em-bombinhas/', label: 'Ver celulares e consultar disponibilidade na loja em Bombinhas' }];
   return contextualLinks[slug] ?? [{ href: `/${serviceForArticle(slug, category)}/`, label: category === 'Tela e imagem' ? 'Consultar avaliação da tela em Bombinhas' : slug === 'troca-de-bateria-de-celular-sinais' ? 'Conhecer o serviço de troca de bateria' : 'Consultar uma avaliação técnica em Bombinhas' }];
 }

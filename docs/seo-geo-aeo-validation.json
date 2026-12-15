@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-15T15:49:59.057Z",
+  "layer": "local-static-build",
+  "deploymentValidated": false,
+  "robots": "User-agent: *\nAllow: /\n\nSitemap: https://reecell.com.br/sitemap.xml\n",
+  "results": [
+    {
+      "path": "/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+      "publishedDate": "2026-06-08",
+      "updatedDate": "2026-12-15",
+      "answerWords": 53,
+      "internalLinks": [
+        "/troca-de-bateria-de-celular-em-bombinhas/",
+        "/2026/06/16/celular-esquentando-muito/",
+        "/2026/06/15/celular-carregando-lentamente/",
+        "/conserto-de-celular-em-bombinhas/"
+      ]
+    },
+    {
+      "path": "/2026/06/08/tela-trincada-do-celular-posso-continuar-usando-ou-devo-trocar/",
+      "publishedDate": "2026-06-08",
+      "updatedDate": "2026-12-15",
+      "answerWords": 50,
+      "internalLinks": [
+        "/2026/10/06/tela-do-celular-com-manchas-ou-linhas/",
+        "/2026/10/06/touch-do-celular-nao-funciona/",
+        "/troca-de-tela-de-celular-em-bombinhas/"
+      ]
+    },
+    {
+      "path": "/2026/06/15/celular-carregando-lentamente/",
+      "publishedDate": "2026-06-15",
+      "updatedDate": "2026-12-15",
+      "answerWords": 50,
+      "internalLinks": [
+        "/2026/06/08/conector-de-carga-com-defeito-sinais/",
+        "/2026/06/08/celular-desligando-sozinho-bateria-sistema-placa/",
+        "/troca-de-bateria-de-celular-em-bombinhas/",
+        "/conserto-de-celular-em-bombinhas/"
+      ]
+    },
+    {
+      "path": "/2026/06/16/alto-falante-ou-microfone-do-celular-nao-funciona/",
+      "publishedDate": "2026-06-16",
+      "updatedDate": "2026-12-15",
+      "answerWords": 49,
+      "internalLinks": [
+        "/2026/06/08/celular-caiu-na-agua-o-que-fazer/",
+        "/2026/06/16/camera-do-celular-embacada-ou-tremendo/",
+        "/conserto-de-celular-em-bombinhas/"
+      ]
+    },
+    {
+      "path": "/2026/06/16/camera-do-celular-embacada-ou-tremendo/",
+      "publishedDate": "2026-06-16",
+      "updatedDate": "2026-12-15",
+      "answerWords": 52,
+      "internalLinks": [
+        "/2026/06/08/celular-caiu-na-agua-o-que-fazer/",
+        "/2026/06/16/alto-falante-ou-microfone-do-celular-nao-funciona/",
+        "/conserto-de-celular-em-bombinhas/"
+      ]
+    }
+  ]
+}

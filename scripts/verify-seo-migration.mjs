@@ -17,8 +17,11 @@ assert(!config.redirects && !config.rewrites && config.trailingSlash === undefin
 assert(config.routes.length < 1024, 'Limite de regras da hospedagem');
 for (const path of (await read('docs/seo-migration/search-console-paths.txt')).trim().split(/\r?\n/)) assert(routes.some(e => e.oldPath === path), `URL fornecida sem tratamento: ${path}`);
 for (const page of JSON.parse(await read('docs/seo-migration/source/crawl.json')).pages) assert(routes.some(e => e.oldPath === new URL(page.url).pathname), `URL descoberta sem tratamento: ${page.url}`);
+const editorialRevisions = JSON.parse(await read('docs/seo-geo-aeo-revisions.json'));
 for (const [path, hash] of Object.entries(JSON.parse(await read('docs/seo-migration/content-baseline.json')))) {
-  assert.equal(contentHash(await readFile(new URL(path, root))), hash, `Conteúdo/estilo existente alterado: ${path}`);
+  const revision = editorialRevisions[path];
+  if (revision) assert.equal(revision.previousHash, hash, `Base histórica divergente: ${path}`);
+  assert.equal(contentHash(await readFile(new URL(path, root))), revision?.currentHash ?? hash, `Conteúdo/estilo existente alterado: ${path}`);
   localResult.contentHashes++;
 }
 for (const entry of routes) {
@@ -98,4 +101,4 @@ localResult.pages = htmlFiles.length;
 localResult.sitemapUrls = locations.length;
 localResult.hostgatorImageDependencies = 0;
 await writeFile(new URL('docs/seo-migration/local-validation.json', root), JSON.stringify(localResult, null, 2) + '\n');
-console.log(`SEO OK: ${migration.entries.length} URLs legadas e ${routes.length - migration.entries.length} artigos novos, ${locations.length} URLs finais no sitemap, ${htmlFiles.length} HTMLs, ${localResult.images} imagens locais, ${localResult.contentHashes} hashes preservados. Não comprova a hospedagem.`);
+console.log(`SEO OK: ${migration.entries.length} URLs legadas e ${routes.length - migration.entries.length} artigos novos, ${locations.length} URLs finais no sitemap, ${htmlFiles.length} HTMLs, ${localResult.images} imagens locais, ${localResult.contentHashes} hashes validados (incluindo 5 revisões autorizadas). Não comprova a hospedagem.`);
